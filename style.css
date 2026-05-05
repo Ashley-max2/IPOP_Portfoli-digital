@@ -1,0 +1,235 @@
+/* Google Sites Aesthetic CSS */
+
+:root {
+    --primary-color: #1a73e8; /* Google blue */
+    --text-color: #3c4043;
+    --text-light: #5f6368;
+    --bg-color: #f8f9fa;
+    --white: #ffffff;
+    --border-color: #dadce0;
+    --banner-bg: #4285f4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+}
+
+/* Header */
+.site-header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.site-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.site-nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 0;
+    transition: color 0.2s;
+    border-bottom: 3px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--primary-color);
+}
+
+.site-nav a.active {
+    border-bottom-color: var(--primary-color);
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80') center/cover;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#banner-title {
+    color: var(--white);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Main Content */
+.content-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 24px;
+    min-height: 50vh;
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 24px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 24px 0 16px;
+    color: var(--primary-color);
+}
+
+h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 16px 0 8px;
+    color: var(--text-color);
+}
+
+/* Cards & Text */
+.card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+    margin-bottom: 24px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+ul {
+    margin-left: 24px;
+    margin-bottom: 16px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f1f3f4;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-success { background-color: #e6f4ea; color: #137333; }
+.badge-warning { background-color: #fef7e0; color: #b06000; }
+.badge-pending { background-color: #f1f3f4; color: #5f6368; }
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    background-color: var(--white);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-light);
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .site-nav ul {
+        flex-direction: column;
+        gap: 8px;
+        display: none;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        height: auto;
+        padding: 16px;
+    }
+    
+    .site-nav {
+        margin-top: 16px;
+        width: 100%;
+        overflow-x: auto;
+    }
+    
+    .site-nav ul {
+        display: flex;
+        flex-direction: row;
+        white-space: nowrap;
+        padding-bottom: 8px;
+    }
+    
+    #banner-title {
+        font-size: 24px;
+    }
+}
